@@ -17,7 +17,7 @@ APPNAME = "convert_grid_format (subscript)"
 # allowed CONVERSIONS and MODES:
 CONVERSIONS = ["ecl2roff", "roff2ecl"]
 MODES = ["grid", "init", "restart"]
-ECL_FORMATS = {"grdecl", "bgrdecl", "egrid"}
+ECL_FORMATS = {"grdecl", "grdecl-rle", "bgrdecl", "egrid"}
 
 xtg = XTGeoDialog()
 
@@ -232,7 +232,8 @@ def _convert_roff2ecl(
 
     ecl_format = _resolve_ecl_format(outfile, outformat)
     grid = xtgeo.grid_from_file(filename, fformat="roff")
-    grid.to_file(outfile, fformat=ecl_format)
+    rle = ecl_format == "grdecl-rle"
+    grid.to_file(outfile, fformat="grdecl" if rle else ecl_format, rle=rle)
 
 
 def main(args: Sequence[str] | None = None) -> None:

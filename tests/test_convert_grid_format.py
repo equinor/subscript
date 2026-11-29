@@ -96,6 +96,7 @@ def test_convert_grid_format_restart(tmp_path, mocker):
     "outformat, suffix, read_format",
     [
         ("grdecl", ".grdecl", "grdecl"),
+        ("grdecl-rle", ".grdecl", "grdecl"),
         ("bgrdecl", ".bgrdecl", "bgrdecl"),
         ("egrid", ".EGRID", "egrid"),
     ],
@@ -127,12 +128,14 @@ def test_convert_grid_format_roff2ecl_grid(
 
     geogrid = xtgeo.grid_from_file(str(outfile), fformat=read_format)
     assert geogrid.nactive == 35817
-    if outformat in {"grdecl", "bgrdecl"}:
+    if read_format in {"grdecl", "bgrdecl"}:
         grid = xtgeo.grid_from_file(str(RFILE1), fformat="egrid")
         actnum = xtgeo.gridproperty_from_file(
-            str(outfile), fformat=outformat, name="ACTNUM", grid=grid
+            str(outfile), fformat=read_format, name="ACTNUM", grid=grid
         )
         assert int(actnum.values.sum()) == 35817
+    if outformat == "grdecl-rle":
+        assert "*" in outfile.read_text(encoding="utf8")
 
 
 def test_convert_grid_format_roff2ecl_grid_infer_outformat(tmp_path, mocker):
