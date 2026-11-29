@@ -47,7 +47,7 @@ dependencies = [
     "pyyaml",
     "scipy",
     "seaborn",
-    "xtgeo",
+    "xtgeo >= 4.12.0",
 ]
 
 [project.optional-dependencies]
