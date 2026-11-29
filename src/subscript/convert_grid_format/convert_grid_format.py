@@ -232,8 +232,10 @@ def _convert_roff2ecl(
 
     ecl_format = _resolve_ecl_format(outfile, outformat)
     grid = xtgeo.grid_from_file(filename, fformat="roff")
-    rle = ecl_format == "grdecl-rle"
-    grid.to_file(outfile, fformat="grdecl" if rle else ecl_format, rle=rle)
+    if ecl_format == "grdecl-rle":
+        grid.to_file(outfile, fformat="grdecl", rle=True)
+    else:
+        grid.to_file(outfile, fformat=ecl_format)
 
 
 def main(args: Sequence[str] | None = None) -> None:
