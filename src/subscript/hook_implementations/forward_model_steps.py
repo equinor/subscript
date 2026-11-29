@@ -447,12 +447,12 @@ class Roff2EclGrid(ForwardModelStepPlugin):
 
 This forward model uses the script ``convert_grid_format`` from subscript.
 
-Supported output formats are ``grdecl``, ``bgrdecl`` and ``egrid``.
-Destination directory must exist.
+Supported output formats are ``grdecl``, ``grdecl-rle`` (GRDECL with run-length
+encoding), ``bgrdecl`` and ``egrid``. Destination directory must exist.
 
 ``<OUTFORMAT>`` is optional and defaults to ``auto`` (infer from output
 extension). If the extension is missing or not recognized, it defaults to
-``grdecl``.
+``grdecl``. ``grdecl-rle`` is never inferred and must be selected explicitly.
 """,
             category="utility.eclipse",
             examples="""
