@@ -60,7 +60,7 @@ tests = [
     "pytest-xdist",
     "rstcheck",
     "rstcheck-core",
-    "ruff>=0.15.22",
+    "ruff>=0.17.7",
     "types-Jinja2",
     "types-PyYAML",
     "types-python-dateutil",
